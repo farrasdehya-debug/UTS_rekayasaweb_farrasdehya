@@ -23,6 +23,13 @@ class AppServiceProvider extends ServiceProvider
     {
         if ($this->app->environment('production')) {
             try {
+                if (config('database.default') === 'sqlite') {
+                    $dbPath = config('database.connections.sqlite.database');
+                    if ($dbPath && $dbPath !== ':memory:' && ! file_exists($dbPath)) {
+                        @touch($dbPath);
+                    }
+                }
+
                 if (! Schema::hasTable('photos')) {
                     Artisan::call('migrate', ['--force' => true]);
                     Artisan::call('db:seed', ['--force' => true]);
