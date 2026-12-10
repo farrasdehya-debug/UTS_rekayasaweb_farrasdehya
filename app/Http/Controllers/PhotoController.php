@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CompanyProfile;
 use App\Models\Photo;
 use Illuminate\Http\Request;
 
@@ -58,8 +59,9 @@ class PhotoController extends Controller
         $totalPhotos = Photo::count();
         $categoriesCount = Photo::distinct('category')->count('category');
         $photographersCount = Photo::distinct('photographer')->count('photographer');
+        $company = CompanyProfile::first();
 
-        return view('about', compact('totalPhotos', 'categoriesCount', 'photographersCount'));
+        return view('about', compact('totalPhotos', 'categoriesCount', 'photographersCount', 'company'));
     }
 }
 

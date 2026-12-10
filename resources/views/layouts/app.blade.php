@@ -214,19 +214,35 @@
             <div class="collapse navbar-collapse" id="navbarMain">
                 <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->routeIs('photos.index') ? 'active' : '' }}" href="{{ route('photos.index') }}">
+                        <a class="nav-link {{ request()->routeIs('photos.*') ? 'active' : '' }}" href="{{ route('photos.index') }}">
                             <i class="bi bi-grid-3x3-gap me-1"></i> Galeri Foto
                         </a>
                     </li>
                     <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('services.*') ? 'active' : '' }}" href="{{ route('services.index') }}">
+                            <i class="bi bi-bag-check me-1"></i> Layanan
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('articles.*') ? 'active' : '' }}" href="{{ route('articles.index') }}">
+                            <i class="bi bi-newspaper me-1"></i> Artikel
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('about') ? 'active' : '' }}" href="{{ route('about') }}">
-                            <i class="bi bi-info-circle me-1"></i> Tentang Galeri
+                            <i class="bi bi-info-circle me-1"></i> Tentang Kami
                         </a>
                     </li>
                     <li class="nav-item ms-lg-2">
-                        <a class="btn btn-sm btn-outline-light rounded-pill px-3" href="{{ route('photos.index') }}#katalog">
-                            <i class="bi bi-compass me-1"></i> Eksplorasi
-                        </a>
+                        @if(session()->has('admin_id'))
+                            <a class="btn btn-sm btn-success rounded-pill px-3" href="{{ route('admin.dashboard') }}">
+                                <i class="bi bi-speedometer2 me-1"></i> Dashboard Admin
+                            </a>
+                        @else
+                            <a class="btn btn-sm btn-outline-light rounded-pill px-3" href="{{ route('login') }}">
+                                <i class="bi bi-shield-lock me-1"></i> Login Admin
+                            </a>
+                        @endif
                     </li>
                 </ul>
             </div>
